@@ -1,0 +1,42 @@
+﻿<Application x:Class="ElectronicsStore.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:ElectronicsStore.App.ViewModels"
+             xmlns:views="clr-namespace:ElectronicsStore.App.Views"
+             xmlns:conv="clr-namespace:ElectronicsStore.App.Converters"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+            <conv:InverseBooleanConverter x:Key="InverseBool" />
+            <conv:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis" />
+            <conv:NullToVisibilityConverter x:Key="NullToVis" />
+
+            <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                <views:DashboardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CatalogViewModel}">
+                <views:CatalogView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:CartViewModel}">
+                <views:CartView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:OrdersViewModel}">
+                <views:OrdersView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AdminProductsViewModel}">
+                <views:AdminProductsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AdminCategoriesViewModel}">
+                <views:AdminCategoriesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AdminOrdersViewModel}">
+                <views:AdminOrdersView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

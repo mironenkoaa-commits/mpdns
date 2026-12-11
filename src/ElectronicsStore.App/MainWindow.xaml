@@ -1,0 +1,115 @@
+﻿<Window x:Class="ElectronicsStore.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ElectronicsStore.App.ViewModels"
+        Title="Электроника — интернет-магазин"
+        Height="860" Width="1360"
+        MinHeight="640" MinWidth="1080"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackgroundBrush}"
+        FontFamily="Segoe UI">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="236" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковое меню -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="20,24,20,28">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="36" Height="36" CornerRadius="10" Background="{StaticResource AccentBrush}">
+                            <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                       Foreground="White" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="ЭЛЕКТРОНИКА" Foreground="White" FontWeight="Bold"
+                                       FontSize="14" />
+                            <TextBlock Text="интернет-магазин" Foreground="#94A3B8" FontSize="11" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Пользователь -->
+                <Border DockPanel.Dock="Bottom" Margin="12" Padding="12" CornerRadius="10"
+                        Background="{StaticResource SidebarHoverBrush}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="34" Height="34" CornerRadius="17" Background="#334155">
+                                <TextBlock Text="{Binding UserInitials}" Foreground="White" FontSize="12"
+                                           FontWeight="SemiBold" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding UserDisplayName}" Foreground="White" FontSize="12"
+                                           FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="140" />
+                                <TextBlock Text="{Binding UserRoleText}" Foreground="#94A3B8" FontSize="11" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Content="Выйти из учётной записи"
+                                Command="{Binding LogoutCommand}"
+                                Style="{StaticResource LinkButton}"
+                                Foreground="#94A3B8"
+                                HorizontalAlignment="Left"
+                                Margin="0,10,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <ListBox ItemsSource="{Binding NavItems}"
+                         SelectedItem="{Binding SelectedNav, Mode=TwoWay}"
+                         Style="{StaticResource NavList}"
+                         Margin="12,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:NavItem}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets"
+                                           FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Title}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Рабочая область -->
+        <DockPanel Grid.Column="1">
+            <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,0,1" Padding="26,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SelectedNav.Title}" FontSize="18"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding HeaderSubtitle}"
+                                   Style="{StaticResource MutedText}" Margin="0,2,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource InverseBoolToVis}}">
+                        <Button Command="{Binding GoToCartCommand}" Style="{StaticResource SecondaryButton}"
+                                Padding="14,8">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding CartCountText}" Margin="8,0,0,0"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Text="•" Margin="8,0" Foreground="{StaticResource MutedTextBrush}" />
+                                <TextBlock Text="{Binding CartTotalText}" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <ContentControl Content="{Binding CurrentViewModel}" />
+        </DockPanel>
+    </Grid>
+</Window>

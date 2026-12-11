@@ -1,0 +1,87 @@
+<UserControl x:Class="ElectronicsStore.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Segoe UI">
+    <Grid Margin="26,20,26,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="Сводка по магазину" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="Ключевые показатели работы интернет-магазина"
+                           Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+            </StackPanel>
+            <Button Content="Обновить" Command="{Binding RefreshCommand}"
+                    Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right"
+                    VerticalAlignment="Center" Padding="12,8" />
+        </Grid>
+
+        <UniformGrid Grid.Row="1" Columns="4" Margin="0,18,0,0">
+            <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Товаров в каталоге" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding ProductsCount}" FontSize="30" FontWeight="Bold"
+                               Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Всего заказов" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding OrdersCount}" FontSize="30" FontWeight="Bold"
+                               Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Новых заказов" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding NewOrdersCount}" FontSize="30" FontWeight="Bold"
+                               Foreground="{StaticResource WarningBrush}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Выручка по оплаченным" Style="{StaticResource MutedText}" />
+                    <TextBlock Text="{Binding RevenueText}" FontSize="26" FontWeight="Bold"
+                               Foreground="{StaticResource SuccessBrush}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,18,0,20" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Самые продаваемые товары" Style="{StaticResource SectionTitle}" />
+                <TextBlock Text="Пятёрка лидеров по количеству проданных единиц"
+                           Style="{StaticResource MutedText}" Margin="0,4,0,14" />
+
+                <ItemsControl ItemsSource="{Binding TopProducts}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="110" />
+                                    <ColumnDefinition Width="130" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" />
+                                <TextBlock Grid.Column="1" Style="{StaticResource MutedText}"
+                                           TextAlignment="Right">
+                                    <Run Text="{Binding Quantity, Mode=OneWay}" />
+                                    <Run Text="шт." />
+                                </TextBlock>
+                                <TextBlock Grid.Column="2" Text="{Binding Revenue, StringFormat={}{0:N0} ₽}"
+                                           TextAlignment="Right" FontWeight="SemiBold" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="Пока нет проданных товаров" Style="{StaticResource MutedText}"
+                           Visibility="{Binding HasTopProducts, Converter={StaticResource InverseBoolToVis}}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
