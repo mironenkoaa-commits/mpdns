@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <defs>
+    <style>
+      .uc { fill: #E8F0FE; stroke: #2F6FED; stroke-width: 1.6; }
+      .uc-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; fill: #1F2937; text-anchor: middle; }
+      .actor { stroke: #334155; stroke-width: 2; fill: none; }
+      .actor-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #1F2937; text-anchor: middle; }
+      .link { stroke: #64748B; stroke-width: 1.4; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" fill="#FFFFFF" />
+  <rect x="200" y="40" width="700" height="640" rx="16" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="9 7" />
+  <text x="550" y="72" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="600" fill="#475569">Интернет-магазин электроники</text>
+
+  <!-- Покупатель -->
+  <circle cx="100" cy="330" r="14" class="actor" />
+  <line x1="100" y1="344" x2="100" y2="386" class="actor" />
+  <line x1="72" y1="358" x2="128" y2="358" class="actor" />
+  <line x1="100" y1="386" x2="78" y2="418" class="actor" />
+  <line x1="100" y1="386" x2="122" y2="418" class="actor" />
+  <text x="100" y="446" class="actor-text">Покупатель</text>
+
+  <!-- Администратор -->
+  <circle cx="1000" cy="330" r="14" class="actor" />
+  <line x1="1000" y1="344" x2="1000" y2="386" class="actor" />
+  <line x1="972" y1="358" x2="1028" y2="358" class="actor" />
+  <line x1="1000" y1="386" x2="978" y2="418" class="actor" />
+  <line x1="1000" y1="386" x2="1022" y2="418" class="actor" />
+  <text x="1000" y="446" class="actor-text">Администратор</text>
+
+  <!-- Связи покупателя -->
+  <line x1="128" y1="352" x2="296" y2="128" class="link" />
+  <line x1="128" y1="354" x2="296" y2="212" class="link" />
+  <line x1="128" y1="356" x2="296" y2="296" class="link" />
+  <line x1="128" y1="358" x2="296" y2="380" class="link" />
+  <line x1="128" y1="360" x2="296" y2="464" class="link" />
+  <line x1="128" y1="362" x2="296" y2="548" class="link" />
+
+  <!-- Связи администратора -->
+  <line x1="972" y1="352" x2="806" y2="148" class="link" />
+  <line x1="972" y1="354" x2="806" y2="232" class="link" />
+  <line x1="972" y1="356" x2="806" y2="316" class="link" />
+  <line x1="972" y1="358" x2="806" y2="400" class="link" />
+  <line x1="972" y1="360" x2="806" y2="484" class="link" />
+
+  <!-- Варианты использования покупателя -->
+  <ellipse cx="420" cy="126" rx="124" ry="30" class="uc" />
+  <text x="420" y="131" class="uc-text">Войти / зарегистрироваться</text>
+
+  <ellipse cx="420" cy="210" rx="124" ry="30" class="uc" />
+  <text x="420" y="215" class="uc-text">Просматривать каталог</text>
+
+  <ellipse cx="420" cy="294" rx="124" ry="30" class="uc" />
+  <text x="420" y="299" class="uc-text">Искать и фильтровать товары</text>
+
+  <ellipse cx="420" cy="378" rx="124" ry="30" class="uc" />
+  <text x="420" y="383" class="uc-text">Управлять корзиной</text>
+
+  <ellipse cx="420" cy="462" rx="124" ry="30" class="uc" />
+  <text x="420" y="467" class="uc-text">Оформлять заказ</text>
+
+  <ellipse cx="420" cy="546" rx="124" ry="30" class="uc" />
+  <text x="420" y="551" class="uc-text">Просматривать свои заказы</text>
+
+  <!-- Варианты использования администратора -->
+  <ellipse cx="690" cy="146" rx="120" ry="30" class="uc" />
+  <text x="690" y="151" class="uc-text">Управлять товарами</text>
+
+  <ellipse cx="690" cy="230" rx="120" ry="30" class="uc" />
+  <text x="690" y="235" class="uc-text">Управлять категориями</text>
+
+  <ellipse cx="690" cy="314" rx="120" ry="30" class="uc" />
+  <text x="690" y="319" class="uc-text">Обрабатывать заказы</text>
+
+  <ellipse cx="690" cy="398" rx="120" ry="30" class="uc" />
+  <text x="690" y="403" class="uc-text">Просматривать сводку</text>
+
+  <ellipse cx="690" cy="482" rx="120" ry="30" class="uc" />
+  <text x="690" y="487" class="uc-text">Входить в систему</text>
+</svg>

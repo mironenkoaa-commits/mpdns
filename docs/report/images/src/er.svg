@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="780" viewBox="0 0 1180 780">
+  <defs>
+    <style>
+      .entity { fill: #FFFFFF; stroke: #2F6FED; stroke-width: 1.6; }
+      .head { fill: #2F6FED; }
+      .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+      .field { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #1F2937; }
+      .key { font-weight: 600; fill: #1D4ED8; }
+      .fk { fill: #6B7280; }
+      .line { stroke: #475569; stroke-width: 1.6; fill: none; }
+      .label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #475569; }
+      .note { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #6B7280; }
+    </style>
+  </defs>
+
+  <rect width="1180" height="780" fill="#FFFFFF" />
+
+  <!-- Пользователь -->
+  <rect x="60" y="50" width="280" height="230" rx="8" class="entity" />
+  <path d="M60 58 a8 8 0 0 1 8 -8 h264 a8 8 0 0 1 8 8 v32 h-280 z" class="head" />
+  <text x="200" y="75" class="title">Пользователь</text>
+  <text x="76" y="112" class="field key">Id (PK)</text>
+  <text x="76" y="136" class="field">Логин (уникальный)</text>
+  <text x="76" y="160" class="field">Хэш и соль пароля</text>
+  <text x="76" y="184" class="field">ФИО</text>
+  <text x="76" y="208" class="field">Email, телефон</text>
+  <text x="76" y="232" class="field">Адрес доставки</text>
+  <text x="76" y="256" class="field">Роль (покупатель / админ)</text>
+
+  <!-- Заказ -->
+  <rect x="60" y="400" width="280" height="206" rx="8" class="entity" />
+  <path d="M60 408 a8 8 0 0 1 8 -8 h264 a8 8 0 0 1 8 8 v32 h-280 z" class="head" />
+  <text x="200" y="425" class="title">Заказ</text>
+  <text x="76" y="462" class="field key">Id (PK)</text>
+  <text x="76" y="486" class="field">Номер заказа</text>
+  <text x="76" y="510" class="field fk">UserId (FK → Пользователь)</text>
+  <text x="76" y="534" class="field">Дата создания, статус</text>
+  <text x="76" y="558" class="field">Сумма заказа</text>
+  <text x="76" y="582" class="field">Адрес и телефон доставки</text>
+
+  <!-- Позиция заказа -->
+  <rect x="470" y="430" width="300" height="182" rx="8" class="entity" />
+  <path d="M470 438 a8 8 0 0 1 8 -8 h284 a8 8 0 0 1 8 8 v32 h-300 z" class="head" />
+  <text x="620" y="455" class="title">Позиция заказа</text>
+  <text x="486" y="492" class="field key">Id (PK)</text>
+  <text x="486" y="516" class="field fk">OrderId (FK → Заказ)</text>
+  <text x="486" y="540" class="field fk">ProductId (FK → Товар)</text>
+  <text x="486" y="564" class="field">Наименование (снимок)</text>
+  <text x="486" y="588" class="field">Цена, количество</text>
+
+  <!-- Товар -->
+  <rect x="850" y="250" width="280" height="230" rx="8" class="entity" />
+  <path d="M850 258 a8 8 0 0 1 8 -8 h264 a8 8 0 0 1 8 8 v32 h-280 z" class="head" />
+  <text x="990" y="275" class="title">Товар</text>
+  <text x="866" y="312" class="field key">Id (PK)</text>
+  <text x="866" y="336" class="field fk">CategoryId (FK → Категория)</text>
+  <text x="866" y="360" class="field">Наименование</text>
+  <text x="866" y="384" class="field">Бренд, модель</text>
+  <text x="866" y="408" class="field">Описание</text>
+  <text x="866" y="432" class="field">Цена, остаток</text>
+  <text x="866" y="456" class="field">Признак продажи</text>
+
+  <!-- Категория -->
+  <rect x="850" y="50" width="280" height="134" rx="8" class="entity" />
+  <path d="M850 58 a8 8 0 0 1 8 -8 h264 a8 8 0 0 1 8 8 v32 h-280 z" class="head" />
+  <text x="990" y="75" class="title">Категория</text>
+  <text x="866" y="112" class="field key">Id (PK)</text>
+  <text x="866" y="136" class="field">Название (уникальное)</text>
+  <text x="866" y="160" class="field">Описание, активность</text>
+
+  <!-- Связи -->
+  <line x1="200" y1="280" x2="200" y2="400" class="line" />
+  <text x="212" y="320" class="label">1</text>
+  <text x="212" y="386" class="label">N</text>
+
+  <line x1="340" y1="500" x2="470" y2="500" class="line" />
+  <text x="352" y="490" class="label">1</text>
+  <text x="440" y="490" class="label">N</text>
+
+  <line x1="770" y1="520" x2="780" y2="520" class="line" />
+  <line x1="780" y1="520" x2="780" y2="440" class="line" />
+  <line x1="780" y1="440" x2="850" y2="440" class="line" />
+  <text x="744" y="512" class="label">N</text>
+  <text x="800" y="420" class="label">1</text>
+
+  <line x1="990" y1="184" x2="990" y2="250" class="line" />
+  <text x="1002" y="206" class="label">1</text>
+  <text x="1002" y="240" class="label">N</text>
+
+  <text x="60" y="740" class="note">PK — первичный ключ, FK — внешний ключ. Связи «один ко многим»: Пользователь → Заказы, Категория → Товары, Заказ → Позиции, Товар → Позиции заказа.</text>
+</svg>

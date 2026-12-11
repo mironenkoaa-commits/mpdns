@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 z" fill="#475569" />
+    </marker>
+    <style>
+      .layer { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.4; }
+      .layer-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #475569; }
+      .box { fill: #E8F0FE; stroke: #2F6FED; stroke-width: 1.4; }
+      .box-dark { fill: #DBEAFE; stroke: #1D4ED8; stroke-width: 1.4; }
+      .box-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #1F2937; }
+      .box-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 600; fill: #1E3A8A; }
+      .arrow { stroke: #475569; stroke-width: 1.5; fill: none; }
+      .arrow-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #64748B; text-anchor: middle; }
+      .note { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #64748B; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="660" fill="#FFFFFF" />
+
+  <!-- Представление -->
+  <rect x="40" y="30" width="1020" height="150" rx="12" class="layer" />
+  <text x="60" y="56" class="layer-title">Уровень представления (WPF, XAML)</text>
+
+  <rect x="70" y="72" width="450" height="86" rx="8" class="box" />
+  <text x="295" y="96" text-anchor="middle" class="box-title">Представления (Views)</text>
+  <text x="295" y="120" text-anchor="middle" class="box-text">LoginWindow, MainWindow, CatalogView, CartView,</text>
+  <text x="295" y="140" text-anchor="middle" class="box-text">OrdersView, AdminProductsView, AdminOrdersView …</text>
+
+  <rect x="580" y="72" width="450" height="86" rx="8" class="box" />
+  <text x="805" y="96" text-anchor="middle" class="box-title">Модели представления (ViewModels)</text>
+  <text x="805" y="120" text-anchor="middle" class="box-text">MainViewModel, CatalogViewModel, CartViewModel,</text>
+  <text x="805" y="140" text-anchor="middle" class="box-text">AdminProductsViewModel, ProductEditorViewModel …</text>
+
+  <text x="550" y="103" text-anchor="middle" class="arrow-label">Data Binding</text>
+  <line x1="525" y1="108" x2="575" y2="108" class="arrow" marker-end="url(#ar)" />
+  <line x1="575" y1="128" x2="525" y2="128" class="arrow" marker-end="url(#ar)" />
+
+  <!-- Инфраструктура -->
+  <rect x="40" y="210" width="1020" height="110" rx="12" class="layer" />
+  <text x="60" y="236" class="layer-title">Инфраструктура MVVM и приложения</text>
+
+  <rect x="70" y="252" width="176" height="48" rx="8" class="box" />
+  <text x="158" y="281" text-anchor="middle" class="box-text">ObservableObject</text>
+  <rect x="262" y="252" width="176" height="48" rx="8" class="box" />
+  <text x="350" y="281" text-anchor="middle" class="box-text">RelayCommand</text>
+  <rect x="454" y="252" width="176" height="48" rx="8" class="box" />
+  <text x="542" y="281" text-anchor="middle" class="box-text">DialogService</text>
+  <rect x="646" y="252" width="190" height="48" rx="8" class="box" />
+  <text x="741" y="281" text-anchor="middle" class="box-text">CurrentUserService</text>
+  <rect x="852" y="252" width="178" height="48" rx="8" class="box" />
+  <text x="941" y="281" text-anchor="middle" class="box-text">DI-контейнер</text>
+
+  <!-- Бизнес-логика -->
+  <rect x="40" y="350" width="1020" height="130" rx="12" class="layer" />
+  <text x="60" y="376" class="layer-title">Уровень бизнес-логики (ElectronicsStore.Core)</text>
+
+  <rect x="70" y="392" width="590" height="70" rx="8" class="box-dark" />
+  <text x="365" y="418" text-anchor="middle" class="box-title">Сервисы предметной области</text>
+  <text x="365" y="442" text-anchor="middle" class="box-text">AuthService, CatalogService, CartService, OrderService, CatalogAdminService, StatisticsService</text>
+
+  <rect x="690" y="392" width="340" height="70" rx="8" class="box-dark" />
+  <text x="860" y="418" text-anchor="middle" class="box-title">Модели предметной области</text>
+  <text x="860" y="442" text-anchor="middle" class="box-text">User, Category, Product, Order, OrderItem</text>
+
+  <!-- Данные -->
+  <rect x="40" y="510" width="1020" height="100" rx="12" class="layer" />
+  <text x="60" y="536" class="layer-title">Уровень доступа к данным</text>
+
+  <rect x="70" y="552" width="420" height="42" rx="8" class="box" />
+  <text x="280" y="578" text-anchor="middle" class="box-text">AppDbContext (Entity Framework Core)</text>
+
+  <rect x="530" y="552" width="220" height="42" rx="8" class="box" />
+  <text x="640" y="578" text-anchor="middle" class="box-text">SQLite, shop.db</text>
+
+  <line x1="490" y1="573" x2="530" y2="573" class="arrow" marker-end="url(#ar)" />
+
+  <!-- Стрелки между слоями -->
+  <line x1="550" y1="180" x2="550" y2="210" class="arrow" marker-end="url(#ar)" />
+  <text x="562" y="200" class="arrow-label">вызовы</text>
+
+  <line x1="550" y1="320" x2="550" y2="350" class="arrow" marker-end="url(#ar)" />
+  <text x="562" y="340" class="arrow-label">команды</text>
+
+  <line x1="550" y1="480" x2="550" y2="510" class="arrow" marker-end="url(#ar)" />
+  <text x="562" y="500" class="arrow-label">запросы</text>
+
+  <text x="60" y="640" class="note">Проект ElectronicsStore.Tests (xUnit) тестирует сервисы уровня бизнес-логики; зависимости передаются через внедрение зависимостей.</text>
+</svg>

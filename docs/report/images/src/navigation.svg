@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660">
+  <defs>
+    <marker id="arn" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 z" fill="#475569" />
+    </marker>
+    <style>
+      .node { fill: #E8F0FE; stroke: #2F6FED; stroke-width: 1.5; }
+      .node-start { fill: #2F6FED; stroke: #1E56C8; stroke-width: 1.5; }
+      .text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; fill: #1F2937; text-anchor: middle; }
+      .text-white { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #FFFFFF; text-anchor: middle; }
+      .link { stroke: #475569; stroke-width: 1.5; fill: none; }
+      .label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #64748B; text-anchor: middle; }
+      .role { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="660" fill="#FFFFFF" />
+
+  <!-- Вход -->
+  <rect x="400" y="24" width="300" height="58" rx="10" class="node-start" />
+  <text x="550" y="58" class="text-white">Окно входа / регистрации</text>
+
+  <line x1="550" y1="82" x2="550" y2="122" class="link" marker-end="url(#arn)" />
+  <text x="620" y="108" class="label">успешная авторизация</text>
+
+  <!-- Главное окно -->
+  <rect x="400" y="126" width="300" height="58" rx="10" class="node" />
+  <text x="550" y="160" class="text">Главное окно (MainWindow)</text>
+
+  <!-- Разделение по ролям -->
+  <text x="250" y="232" class="role">Покупатель</text>
+  <text x="850" y="232" class="role">Администратор</text>
+
+  <line x1="450" y1="184" x2="450" y2="236" class="link" />
+  <line x1="450" y1="236" x2="180" y2="236" class="link" />
+  <line x1="180" y1="236" x2="180" y2="284" class="link" marker-end="url(#arn)" />
+
+  <line x1="650" y1="184" x2="650" y2="236" class="link" />
+  <line x1="650" y1="236" x2="920" y2="236" class="link" />
+  <line x1="920" y1="236" x2="920" y2="284" class="link" marker-end="url(#arn)" />
+
+  <!-- Покупатель -->
+  <rect x="80" y="288" width="200" height="56" rx="10" class="node" />
+  <text x="180" y="321" class="text">Каталог товаров</text>
+
+  <rect x="330" y="288" width="200" height="56" rx="10" class="node" />
+  <text x="430" y="321" class="text">Корзина</text>
+
+  <rect x="330" y="400" width="200" height="56" rx="10" class="node" />
+  <text x="430" y="424" class="text">Оформление</text>
+  <text x="430" y="442" class="text">заказа</text>
+
+  <rect x="330" y="512" width="200" height="56" rx="10" class="node" />
+  <text x="430" y="545" class="text">Мои заказы</text>
+
+  <line x1="280" y1="316" x2="330" y2="316" class="link" marker-end="url(#arn)" />
+  <text x="305" y="304" class="label">товар</text>
+
+  <line x1="430" y1="344" x2="430" y2="400" class="link" marker-end="url(#arn)" />
+  <text x="487" y="377" class="label">оформить</text>
+
+  <line x1="430" y1="456" x2="430" y2="512" class="link" marker-end="url(#arn)" />
+  <text x="500" y="489" class="label">заказ создан</text>
+
+  <!-- Администратор -->
+  <rect x="820" y="288" width="200" height="56" rx="10" class="node" />
+  <text x="920" y="321" class="text">Сводка</text>
+
+  <rect x="820" y="372" width="200" height="56" rx="10" class="node" />
+  <text x="920" y="405" class="text">Товары</text>
+
+  <rect x="820" y="456" width="200" height="56" rx="10" class="node" />
+  <text x="920" y="489" class="text">Категории</text>
+
+  <rect x="820" y="540" width="200" height="56" rx="10" class="node" />
+  <text x="920" y="573" class="text">Заказы</text>
+
+  <line x1="920" y1="344" x2="920" y2="372" class="link" marker-end="url(#arn)" />
+  <line x1="920" y1="428" x2="920" y2="456" class="link" marker-end="url(#arn)" />
+  <line x1="920" y1="512" x2="920" y2="540" class="link" marker-end="url(#arn)" />
+
+  <text x="60" y="632" class="label" text-anchor="start">Переходы выполняются через боковое меню; каждая модель представления создаётся один раз и обновляет данные при открытии.</text>
+</svg>
